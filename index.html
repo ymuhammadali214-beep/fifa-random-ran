@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA 25 Random</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #111;
+    color: white;
+    padding: 20px;
+}
+button{
+    padding: 12px 20px;
+    margin: 8px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.main-btn{ background: orange; color: black; }
+.generate-btn{ background: limegreen; color: white; }
+.back-btn{ background: crimson; color: white; }
+.paroq-btn{ background: purple; color: white; }
+.input-field{
+    padding: 10px;
+    margin: 8px;
+    width: 80%;
+    max-width: 300px;
+    border-radius: 6px;
+    border: none;
+}
+#gameArea, #paroqArea{ display: none; margin-top: 20px; }
+#result{ margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<h1>FIFA 25 Random</h1>
+
+<!-- Asosiy Menu -->
+<div id="menu">
+    <button class="main-btn" onclick="startGame('club')">⚽ Komanda</button>
+    <button class="main-btn" onclick="startGame('country')">🌍 Davlat</button>
+</div>
+
+<!-- O'yin Area -->
+<div id="gameArea">
+    <input class="input-field" type="text" id="player1" placeholder="1-odam ismi">
+    <input class="input-field" type="text" id="player2" placeholder="2-odam ismi">
+    <br>
+    <button class="paroq-btn" onclick="showParoq()">Tanlov</button>
+    <button class="back-btn" onclick="goBack()">Orqaga</button>
+    <div id="result"></div>
+</div>
+
+<!-- Paroq Area -->
+<div id="paroqArea">
+    <h3>Qaysi turi?</h3>
+    <button class="generate-btn" onclick="generate('high')">Baland/Taniqli</button>
+    <button class="generate-btn" onclick="generate('low')">Past/Taniqsiz</button>
+    <br>
+    <button class="back-btn" onclick="hideParoq()">Orqaga</button>
+</div>
+
+<script>
+let mode = ""; // club yoki country
+
+// Mashhur va kamroq mashhur ro'yxatlar
+const clubs = {
+    high: ["Real Madrid","Barcelona","Manchester City","Liverpool","Bayern Munich","PSG"],
+    low: ["Atalanta","Valencia","Lyon","Sevilla","Napoli","Monaco"]
+};
+
+const countries = {
+    high: ["Brazil","France","Argentina","England","Germany","Spain"],
+    low: ["Sweden","Poland","Croatia","Uruguay","Mexico","Denmark"]
+};
+
+// O'yinni boshlash
+function startGame(type){
+    mode = type;
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+}
+
+// Paroqni ko'rsatish
+function showParoq(){
+    document.getElementById("paroqArea").style.display = "block";
+}
+
+// Paroqni yashirish
+function hideParoq(){
+    document.getElementById("paroqArea").style.display = "none";
+}
+
+// Random tanlash
+function generate(tier){
+    let name1 = document.getElementById("player1").value || "Odam 1";
+    let name2 = document.getElementById("player2").value || "Odam 2";
+
+    let list = mode === "club" ? clubs[tier] : countries[tier];
+
+    let random1 = list[Math.floor(Math.random() * list.length)];
+    let random2 = list[Math.floor(Math.random() * list.length)];
+
+    document.getElementById("result").innerHTML = name1 + ": " + random1 + "<br>" + name2 + ": " + random2;
+
+    hideParoq(); // paroqni yopadi
+}
+
+// Orqaga tugma har doim ishlaydi
+function goBack(){
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("gameArea").style.display = "none";
+    document.getElementById("paroqArea").style.display = "none";
+    document.getElementById("player1").value = "";
+    document.getElementById("player2").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
